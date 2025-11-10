@@ -1,38 +1,22 @@
-import React from "react";
-import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
-import { Character } from "../types";
+import { Button, Image, Text, View } from "react-native";
+import { Character } from "../../src/types";
 
 type Props = {
   character: Character;
-  onPress: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
 };
 
-export default function CharacterCard({ character, onPress }: Props) {
+export default function CharacterCard({ character, onEdit, onDelete }: Props) {
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress}>
-      <Image source={{ uri: character.image }} style={styles.image} />
-      <Text style={styles.name}>{character.name}</Text>
-    </TouchableOpacity>
+    <View style={{ marginBottom: 16, padding: 10, backgroundColor: "#eee", borderRadius: 10 }}>
+      <Image source={{ uri: character.image }} style={{ width: "100%", height: 200, borderRadius: 10 }} />
+      <Text style={{ fontSize: 18, fontWeight: "bold" }}>{character.name}</Text>
+      <Text>{character.description}</Text>
+      <View style={{ flexDirection: "row", justifyContent: "space-around", marginTop: 10 }}>
+        <Button title="Edit" onPress={onEdit} />
+        <Button title="Delete" color="red" onPress={onDelete} />
+      </View>
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: "#f5f5f5",
-    borderRadius: 8,
-    padding: 10,
-    margin: 8,
-    alignItems: "center",
-    width: 150,
-  },
-  image: {
-    width: 100,
-    height: 100,
-    borderRadius: 8,
-  },
-  name: {
-    marginTop: 8,
-    fontWeight: "bold",
-    textAlign: "center",
-  },
-});

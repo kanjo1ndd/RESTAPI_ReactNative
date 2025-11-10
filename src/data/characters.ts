@@ -1,4 +1,6 @@
-export const characters = [
+import { Character } from "../types";
+
+let characters: Character[] = [
   {
     id: 1,
     name: "Персонаж 1",
@@ -21,3 +23,19 @@ export const characters = [
       "Персонаж 3",
   },
 ];
+
+export const getCharacters = async (): Promise<Character[]> => {
+  return Promise.resolve(characters);
+};
+
+export const addCharacter = async (character: Character): Promise<void> => {
+  characters.push(character);
+};
+
+export const updateCharacter = async (id: number, updated: Partial<Character>): Promise<void> => {
+  characters = characters.map((ch) => (ch.id === id ? { ...ch, ...updated } : ch));
+};
+
+export const deleteCharacter = async (id: number): Promise<void> => {
+  characters = characters.filter((ch) => ch.id !== id);
+};
